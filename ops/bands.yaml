@@ -1,0 +1,5 @@
+# Control bands (Maintain stage): thresholds that trigger a new intent when breached.
+# Example:
+# - metric: api_p95_latency_ms
+#   max: 500
+bands: []
