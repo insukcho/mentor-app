@@ -2,6 +2,7 @@ export type CountryCode = 'JP' | 'KR' | 'FR' | 'BR' | 'IN' | 'US' | 'NZ';
 
 export type Mentor = {
   name: string;
+  title: string;
   bigTech: boolean;
   years: number;
   country: CountryCode;

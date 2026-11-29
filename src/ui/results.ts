@@ -7,6 +7,8 @@ function card(m: Mentor): HTMLLIElement {
   li.className = 'card';
   const name = document.createElement('strong');
   name.textContent = m.name;
+  const title = document.createElement('span');
+  title.textContent = ` · ${m.title}`;
   const detail = document.createElement('p');
   detail.textContent = [
     `경력 ${m.years}년`,
@@ -14,7 +16,7 @@ function card(m: Mentor): HTMLLIElement {
     COUNTRY_NAMES[m.country],
     `시차 ${timezoneDiff(m)}시간`,
   ].join(' · ');
-  li.append(name, detail);
+  li.append(name, title, detail);
   return li;
 }
 

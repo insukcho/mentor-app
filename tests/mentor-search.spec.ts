@@ -46,15 +46,16 @@ test.describe('US 1-1 멘토 검색', () => {
     const cards = page.getByRole('listitem');
     await expect(cards).toHaveCount(2);
 
-    // Then: 각 카드에 이름·경력 연수·빅테크 경험·국가·시간대(시차)가 보인다
-    // TODO: 직무는 목 데이터에 필드가 없어 값이 정해지면 검증을 추가한다
+    // Then: 각 카드에 이름·직무·경력 연수·빅테크 경험·국가·시간대(시차)가 보인다
     const mina = cards.filter({ hasText: 'Mina' });
+    await expect(mina).toContainText('시니어 백엔드 엔지니어');
     await expect(mina).toContainText('경력 10년');
     await expect(mina).toContainText('빅테크 경험');
     await expect(mina).toContainText('대한민국');
     await expect(mina).toContainText('시차 3시간');
 
     const hana = cards.filter({ hasText: 'Hana' });
+    await expect(hana).toContainText('테크 리드');
     await expect(hana).toContainText('경력 15년');
     await expect(hana).toContainText('빅테크 경험');
     await expect(hana).toContainText('대한민국');
