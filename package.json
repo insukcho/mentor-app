@@ -1,0 +1,28 @@
+{
+  "name": "mentoring-web",
+  "version": "1.0.0",
+  "description": "A web application that connects junior developers with mentors.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/insukcho/mentoring-service-web.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/insukcho/mentoring-service-web/issues"
+  },
+  "homepage": "https://github.com/insukcho/mentoring-service-web#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}
