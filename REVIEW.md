@@ -1,7 +1,7 @@
-# Review Policy
+# 리뷰 정책
 
-Agent and human reviewers check:
-- The change matches the linked `spec.md` and `plan.md`
-- New behavior has tests, and the `plan.md` "Proof" section is satisfied
-- No secrets or PII in code or logs
-- Auth and authorization checks on every mentor/mentee data endpoint
+에이전트와 사람 리뷰어는 다음을 확인한다:
+- 변경 사항이 연결된 `spec.md`, `plan.md`와 일치한다
+- 새 동작에 테스트가 있고, `plan.md`의 "Proof" 섹션이 충족된다
+- 코드나 로그에 비밀 값이나 개인정보(PII)가 없다
+- 멘토/멘티 데이터를 다루는 모든 엔드포인트에 인증·인가 검사가 있다

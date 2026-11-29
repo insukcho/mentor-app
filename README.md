@@ -1,126 +1,126 @@
 # Mentoring Web
 
-A web application that connects junior developers with mentors.
+주니어 개발자와 멘토를 연결하는 웹 애플리케이션.
 
-This repo follows the [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook).
-Each stage of work ends with a committed file, and the next stage starts by reading that file.
-This guide explains where each file goes and when to write it.
+이 저장소는 [AI-native SDLC 플레이북](https://claude.com/resources/articles/the-ai-native-sdlc-playbook)을 따른다.
+각 작업 단계는 커밋된 파일로 끝나고, 다음 단계는 그 파일을 읽는 것으로 시작한다.
+이 가이드는 각 파일을 어디에 두고 언제 작성하는지 설명한다.
 
 ---
 
-## The workflow at a glance
+## 워크플로 한눈에 보기
 
 ```
- Plan          Design        Build                 Test             Deploy          Maintain
+ 계획          설계          구현                  테스트           배포            유지보수
  intent.md  →  spec.md   →   plan.md + src/   →    tests/, evals/ → REVIEW.md + PR → ops/bands.yaml
     ▲                                                                                    │
-    └──────────── incidents and breaches become a new intent.md ─────────────────────────┘
+    └──────────── 장애와 기준선 위반은 새로운 intent.md가 된다 ─────────────────────────┘
 ```
 
-| Stage    | What you write                         | Where                                     |
+| 단계     | 작성할 것                              | 위치                                      |
 |----------|----------------------------------------|-------------------------------------------|
-| Plan     | `intent.md`: the problem and the desired outcome | `intent/<NNN-feature>/`         |
-| Design   | `spec.md`: requirements and design     | `intent/<NNN-feature>/`                   |
-| Build    | `plan.md`, then the code               | `intent/<NNN-feature>/`, `src/`           |
-| Test     | Tests and agent evals                  | `tests/`, `evals/`                        |
-| Deploy   | Pull request, reviewed against `REVIEW.md` | `REVIEW.md`, `.github/workflows/`     |
-| Maintain | Thresholds, postmortems, new intents   | `ops/bands.yaml`, `docs/postmortems/`     |
+| 계획     | `intent.md`: 문제와 원하는 결과        | `intent/<NNN-feature>/`                   |
+| 설계     | `spec.md`: 요구사항과 설계             | `intent/<NNN-feature>/`                   |
+| 구현     | `plan.md`, 그다음 코드                 | `intent/<NNN-feature>/`, `src/`           |
+| 테스트   | 테스트와 에이전트 eval                 | `tests/`, `evals/`                        |
+| 배포     | 풀 리퀘스트, `REVIEW.md` 기준으로 리뷰 | `REVIEW.md`, `.github/workflows/`         |
+| 유지보수 | 기준선, 포스트모템, 새 intent          | `ops/bands.yaml`, `docs/postmortems/`     |
 
-**Rule:** don't write code for a feature until its `spec.md` and `plan.md` exist.
+**규칙:** 기능의 `spec.md`와 `plan.md`가 존재하기 전에는 그 기능의 코드를 작성하지 않는다.
 
 ---
 
-## Folder map
+## 폴더 구조
 
 ```
 mentoring-web/
-├── README.md               # This guide
-├── CLAUDE.md               # Project guide Claude reads every session (keep it under a page)
-├── REVIEW.md               # Checklist every PR is reviewed against
+├── README.md               # 이 가이드
+├── CLAUDE.md               # Claude가 매 세션 읽는 프로젝트 가이드 (한 페이지 이내로 유지)
+├── REVIEW.md               # 모든 PR을 검토하는 기준 체크리스트
 │
-├── intent/                 # One folder per feature: intent → spec → plan
-│   ├── _template/          #   Copy this to start a new feature
-│   └── 000-product/        #   Whole-product vision and spec
+├── intent/                 # 기능별 폴더 하나: intent → spec → plan
+│   ├── _template/          #   새 기능을 시작할 때 복사해서 사용
+│   └── 000-product/        #   제품 전체의 비전과 스펙
 │
-├── src/                    # Application source code (stack TBD)
+├── src/                    # 애플리케이션 소스 코드 (스택 미정)
 ├── tests/
 │   ├── unit/
 │   ├── integration/
 │   └── e2e/
-├── evals/                  # Agent eval suites (*.json + check.sh), run in CI
+├── evals/                  # 에이전트 eval 스위트 (*.json + check.sh), CI에서 실행
 │
-├── ops/bands.yaml          # Production thresholds; a breach triggers a new intent
+├── ops/bands.yaml          # 프로덕션 기준선. 위반하면 새 intent를 만든다
 ├── docs/
-│   ├── decisions/          # Architecture Decision Records (ADRs)
-│   └── postmortems/        # Incident write-ups and lessons learned
+│   ├── decisions/          # 아키텍처 결정 기록(ADR)
+│   └── postmortems/        # 장애 기록과 교훈
 │
 ├── .claude/
-│   ├── settings.json       # Shared Claude Code settings (permissions, hooks)
-│   ├── skills/<name>/SKILL.md   # Team skills, versioned with the code
-│   ├── agents/<name>.md    # Subagent definitions (e.g. verifier.md)
-│   └── hooks/              # Hook scripts (e.g. a production gate)
-└── .github/workflows/      # CI pipelines
+│   ├── settings.json       # 공유 Claude Code 설정 (권한, 훅)
+│   ├── skills/<name>/SKILL.md   # 팀 스킬, 코드와 함께 버전 관리
+│   ├── agents/<name>.md    # 서브에이전트 정의 (예: verifier.md)
+│   └── hooks/              # 훅 스크립트 (예: 프로덕션 게이트)
+└── .github/workflows/      # CI 파이프라인
 ```
 
 ---
 
-## How to add a feature
+## 기능 추가 방법
 
-### 1. Plan: write the intent
+### 1. 계획: intent 작성
 ```bash
 cp -r intent/_template intent/001-mentor-matching
 ```
-Fill in `intent.md`: the problem, the proposed outcome, who and what it affects, constraints, and open questions.
-Keep it short. It's a proto-spec, not a design.
-Number features in order (`001-`, `002-`, …) and use a short kebab-case name.
+`intent.md`를 채운다: 문제, 제안하는 결과, 영향받는 사람과 대상, 제약 조건, 열린 질문.
+짧게 쓴다. 설계가 아니라 스펙의 초안이다.
+기능은 순서대로 번호(`001-`, `002-`, …)를 붙이고 짧은 kebab-case 이름을 쓴다.
 
-### 2. Design: write the spec
-Once the intent is agreed, write `spec.md` in the same folder: requirements, user flows, data model, APIs, acceptance criteria, and what's out of scope.
-Claude can draft it from `intent.md`. You review and edit it.
+### 2. 설계: spec 작성
+intent에 합의하면 같은 폴더에 `spec.md`를 작성한다: 요구사항, 사용자 흐름, 데이터 모델, API, 인수 기준, 범위 밖 항목.
+Claude가 `intent.md`를 바탕으로 초안을 쓸 수 있다. 사람이 검토하고 수정한다.
 
-### 3. Build: write the plan, then the code
-`plan.md` has four sections:
-- **Files that change**
-- **Order of work**
-- **Risks**
-- **Proof**: how you'll show it works (tests, screenshots, metrics)
+### 3. 구현: plan 작성 후 코드 작성
+`plan.md`는 네 섹션으로 구성된다:
+- **변경할 파일**
+- **작업 순서**
+- **위험 요소**
+- **Proof**: 동작을 증명하는 방법 (테스트, 스크린샷, 지표)
 
-Once the plan is approved, implement it in `src/`.
-If the implementation departs from the plan, update `plan.md` in the same commit.
+plan이 승인되면 `src/`에 구현한다.
+구현이 plan에서 벗어나면 같은 커밋에서 `plan.md`도 갱신한다.
 
-### 4. Test
-- Put tests in `tests/unit`, `tests/integration` or `tests/e2e`, and name them after the feature they cover.
-- If Claude handles a task repeatedly, add an eval to `evals/` so CI catches regressions.
+### 4. 테스트
+- 테스트는 `tests/unit`, `tests/integration`, `tests/e2e`에 두고, 검증하는 기능의 이름을 따라 짓는다.
+- Claude가 같은 작업을 반복해서 처리한다면 `evals/`에 eval을 추가해 CI가 회귀를 잡도록 한다.
 
-### 5. Deploy: review
-Open a PR that links the feature folder. Reviewers, human or agent, check it against [REVIEW.md](REVIEW.md).
+### 5. 배포: 리뷰
+기능 폴더를 링크한 PR을 연다. 사람이든 에이전트든 리뷰어는 [REVIEW.md](REVIEW.md) 기준으로 검토한다.
 
-### 6. Maintain
-- Add production thresholds (latency, error rates, and so on) to `ops/bands.yaml`.
-- After an incident, write it up in `docs/postmortems/`, then open a new `intent/<NNN-…>/intent.md` for the fix.
-  If Claude caused it, add an eval or a `CLAUDE.md` rule so it doesn't happen again.
+### 6. 유지보수
+- 프로덕션 기준선(지연 시간, 에러율 등)을 `ops/bands.yaml`에 추가한다.
+- 장애가 나면 `docs/postmortems/`에 기록하고, 수정을 위해 새 `intent/<NNN-…>/intent.md`를 연다.
+  Claude가 원인이었다면 재발하지 않도록 eval이나 `CLAUDE.md` 규칙을 추가한다.
 
 ---
 
-## Where does this go?
+## 이건 어디에 두나요?
 
-| I want to…                                     | Put it in                          |
+| 하고 싶은 일                                   | 둘 곳                              |
 |------------------------------------------------|------------------------------------|
-| Describe the whole product                     | `intent/000-product/`              |
-| Propose a new feature or change                | `intent/<NNN-feature>/intent.md`   |
-| Record a technical choice (e.g. "why Postgres")| `docs/decisions/NNNN-title.md`     |
-| Teach Claude a project convention              | `CLAUDE.md` (one line)             |
-| Give Claude a reusable procedure               | `.claude/skills/<name>/SKILL.md`   |
-| Block a risky action automatically             | `.claude/hooks/` + `.claude/settings.json` |
-| Change what reviewers check                    | `REVIEW.md`                        |
+| 제품 전체를 설명한다                           | `intent/000-product/`              |
+| 새 기능이나 변경을 제안한다                    | `intent/<NNN-feature>/intent.md`   |
+| 기술 선택을 기록한다 (예: "왜 Postgres인가")   | `docs/decisions/NNNN-title.md`     |
+| Claude에게 프로젝트 규칙을 알려준다            | `CLAUDE.md` (한 줄)                |
+| Claude에게 재사용할 절차를 준다                | `.claude/skills/<name>/SKILL.md`   |
+| 위험한 작업을 자동으로 막는다                  | `.claude/hooks/` + `.claude/settings.json` |
+| 리뷰어가 확인할 항목을 바꾼다                  | `REVIEW.md`                        |
 
 ---
 
-## Working with Claude Code
+## Claude Code와 함께 작업하기
 
-- Claude reads `CLAUDE.md` at the start of every session. Keep it short and accurate.
-  If Claude makes the same mistake twice, add a one-line correction there.
-- Point Claude at the feature folder: *"Read `intent/001-mentor-matching/spec.md` and draft `plan.md`."*
-- **Git is read-only for Claude.** It may run `git status`, `diff` and `log`, but it never stages, commits or pushes.
-  When you ask, it gives you the commands to run yourself. `.claude/settings.json` enforces this.
-- Put personal settings in `.claude/settings.local.json`. Git ignores that file.
+- Claude는 매 세션 시작 시 `CLAUDE.md`를 읽는다. 짧고 정확하게 유지한다.
+  Claude가 같은 실수를 두 번 하면 한 줄짜리 교정 문구를 추가한다.
+- Claude에게 기능 폴더를 알려준다: *"`intent/001-mentor-matching/spec.md`를 읽고 `plan.md` 초안을 작성해줘."*
+- **Claude에게 git은 읽기 전용이다.** `git status`, `diff`, `log`는 실행할 수 있지만 stage, commit, push는 절대 하지 않는다.
+  요청하면 사용자가 직접 실행할 명령을 알려준다. `.claude/settings.json`이 이를 강제한다.
+- 개인 설정은 `.claude/settings.local.json`에 둔다. git은 이 파일을 무시한다.

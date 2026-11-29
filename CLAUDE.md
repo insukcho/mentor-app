@@ -1,21 +1,21 @@
 # Mentoring Web
 
-Web application that connects junior developers with mentors.
+주니어 개발자와 멘토를 연결하는 웹 애플리케이션.
 
-## Workflow (AI-native SDLC)
-intent → spec → plan → build → test → review. Artifacts live in `intent/<NNN-feature>/`.
-Do not write code for a feature until its `spec.md` and `plan.md` exist.
+## 워크플로 (AI-native SDLC)
+intent → spec → plan → build → test → review. 산출물은 `intent/<NNN-feature>/`에 둔다.
+기능의 `spec.md`와 `plan.md`가 존재하기 전에는 그 기능의 코드를 작성하지 않는다.
 
-## Layout
-- `intent/`: intent, spec, and plan for each feature
-- `src/`: application source (stack TBD)
-- `tests/`: unit, integration, and e2e tests
-- `evals/`: agent eval suites
-- `ops/bands.yaml`: production control bands
-- `docs/`: ADRs (`decisions/`) and postmortems
+## 구조
+- `intent/`: 기능별 intent, spec, plan
+- `src/`: 애플리케이션 소스 (스택 미정)
+- `tests/`: 단위, 통합, e2e 테스트
+- `evals/`: 에이전트 eval 스위트
+- `ops/bands.yaml`: 프로덕션 관리 기준선
+- `docs/`: ADR(`decisions/`)과 포스트모템
 
-## Commands
-TBD once the stack is chosen.
+## 명령어
+스택이 정해지면 작성한다.
 
-## Rules
-- **Git is read-only for Claude.** Only run read-only git commands (`status`, `diff`, `log`, `show`, `blame`, `branch --list`). Never run `add`, `commit`, `push`, `init`, `checkout`, `switch`, `reset`, `restore`, `stash`, `merge`, `rebase`, `tag`, `rm`, `mv`, or `clean`. When the user asks, give them the commands to run themselves.
+## 규칙
+- **Claude에게 git은 읽기 전용이다.** 읽기 전용 git 명령(`status`, `diff`, `log`, `show`, `blame`, `branch --list`)만 실행한다. `add`, `commit`, `push`, `init`, `checkout`, `switch`, `reset`, `restore`, `stash`, `merge`, `rebase`, `tag`, `rm`, `mv`, `clean`은 절대 실행하지 않는다. 사용자가 요청하면 사용자가 직접 실행할 명령을 알려준다.
