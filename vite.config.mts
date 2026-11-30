@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 
 // GitHub Pages는 정적 파일 서버라 SPA 폴백이 없다.
 // 빌드된 index.html을 경로별 진입 파일로도 내보내 /mentor-app/mentors 같은 직접 접근을 살린다.
-const PAGES_ENTRIES = ['mentors/index.html', '404.html'];
+const PAGES_ENTRIES = ['mentors/index.html'];
 
 function pagesEntries(): Plugin {
   return {
