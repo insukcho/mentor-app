@@ -1,4 +1,4 @@
-import { timezoneDiff } from '../search';
+import { timezoneDiff } from '../timezone';
 import type { Mentor } from '../types';
 import { COUNTRY_NAMES } from './filters';
 
