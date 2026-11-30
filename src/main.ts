@@ -24,6 +24,10 @@ function renderMentorSearch() {
   show();
 }
 
-if (location.pathname === '/mentors') {
+// 배포(GitHub Pages)에서는 base 경로 아래(/mentor-app/mentors)에 있고,
+// 디렉터리형 진입 파일은 끝에 '/'가 붙어 리다이렉트되므로 둘 다 허용한다.
+const MENTORS_PATH = `${import.meta.env.BASE_URL}mentors`;
+
+if (location.pathname.replace(/\/$/, '') === MENTORS_PATH) {
   renderMentorSearch();
 }
