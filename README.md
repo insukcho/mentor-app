@@ -33,7 +33,7 @@
 ## 폴더 구조
 
 ```
-mentoring-web/
+mentor-app/
 ├── README.md               # 이 가이드
 ├── CLAUDE.md               # Claude가 매 세션 읽는 프로젝트 가이드 (한 페이지 이내로 유지)
 ├── REVIEW.md               # 모든 PR을 검토하는 기준 체크리스트
