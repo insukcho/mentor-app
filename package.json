@@ -30,7 +30,7 @@
   "homepage": "https://github.com/insukcho/mentor-app#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.1",
+    
     "eslint": "^10.16.0",
     "typescript": "~6.0",
     "typescript-eslint": "^8.74.0",
